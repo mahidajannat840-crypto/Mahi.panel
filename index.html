@@ -1,110 +1,470 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff4fa">
 <title>MAHI PANEL</title>
+
 <style>
-:root{--p:#e84d9b;--pl:#fff0f7;--g:#18a879;--gl:#e9faf2;--ink:#28243a;--muted:#898496;--line:#eee9f0;--bg:#faf8fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
-aside{position:fixed;inset:0 auto 0 0;width:245px;background:white;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;z-index:4}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 28px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--p),#f49ac8,var(--g));display:grid;place-items:center;color:white;font-weight:900;font-size:20px}.brand b{font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px}
-.label{font-size:10px;color:#aaa4b2;font-weight:800;letter-spacing:1px;padding:12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;color:#777184;padding:12px;border-radius:11px;font-size:13px}.nav button.active,.nav button:hover{background:var(--pl);color:#c63d86;font-weight:700}.nav span{display:inline-block;width:27px;font-size:16px}.side-note{margin-top:auto;background:linear-gradient(130deg,var(--pl),var(--gl));border-radius:14px;padding:14px;color:#716b7a;font-size:11px;line-height:1.7}
-main{margin-left:245px;padding:25px 32px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;color:var(--muted);font-size:12px}.right{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-weight:800}.menu{display:none;background:white;border:1px solid var(--line);border-radius:9px;padding:8px}
-h1{font-size:25px;margin:0 0 6px}h2{font-size:16px;margin:0}.sub{font-size:13px;color:var(--muted);margin:0 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 10px 30px #30213d08}.statline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.bubble{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:var(--pl);color:var(--p)}.bubble.g{background:var(--gl);color:var(--g)}.card strong{display:block;font-size:24px;margin-top:10px}.card small{font-size:10px;color:#aaa4b2}.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}.panel{margin-bottom:17px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.head small{color:var(--muted);font-size:10px}.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--ink);outline:0;font-size:13px}.field input:focus,.field select:focus{border-color:var(--p)}.btn{border:0;background:linear-gradient(100deg,var(--p),#d83e8b);color:white;font-weight:750;border-radius:10px;padding:12px 16px;width:100%;font-size:13px}.btn.green{background:linear-gradient(100deg,#20b984,#11986d)}.notice{padding:13px;border-radius:12px;background:linear-gradient(110deg,#fff3f9,#effcf5);font-size:11px;color:#716b7a;line-height:1.7;margin:12px 0}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;padding:13px;color:var(--ink)}.quick button:hover{border-color:#efa4cc;background:#fffafd}.quick b{display:block;font-size:12px;margin-top:7px}.quick small{font-size:10px;color:var(--muted)}.page{display:none}.page.active{display:block}.empty{text-align:center;padding:25px;color:#a39dab;font-size:12px}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:11px}.table th{color:#9993a2}.footer{text-align:center;color:#aaa4b2;font-size:10px;padding:20px}.toast{display:none;position:fixed;bottom:20px;right:20px;background:#292638;color:white;padding:13px 17px;border-radius:11px;font-size:12px;z-index:8;max-width:330px}.toast.show{display:block}.logout{border:1px solid #f1d7e5;background:#fff5fa;color:#c63d86;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}
-@media(max-width:900px){aside{transform:translateX(-100%);transition:.2s}aside.open{transform:translateX(0)}main{margin:0;padding:20px}.menu{display:block}.cols{grid-template-columns:1fr}}
-@media(max-width:560px){main{padding:15px}.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:span 2}.card,.panel{padding:15px}h1{font-size:21px}.top{margin-bottom:20px}}
+:root{
+--p:#e84d9b;--pl:#fff0f7;--g:#18a879;--gl:#e9faf2;
+--ink:#28243a;--muted:#898496;--line:#eee9f0;--bg:#faf8fb
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+aside{
+position:fixed;inset:0 auto 0 0;width:245px;background:#fff;
+border-right:1px solid var(--line);padding:22px 15px;
+display:flex;flex-direction:column;z-index:5;
+transition:.2s
+}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 28px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--p),#f49ac8,var(--g));display:grid;place-items:center;color:white;font-weight:900;font-size:20px}
+.brand b{font-size:18px}
+.brand small{display:block;color:var(--muted);font-size:10px}
+.label{font-size:10px;color:#aaa4b2;font-weight:800;letter-spacing:1px;padding:12px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;text-align:left;color:#777184;padding:12px;border-radius:11px;font-size:13px}
+.nav button.active,.nav button:hover{background:var(--pl);color:#c63d86;font-weight:700}
+.nav span{display:inline-block;width:27px;font-size:16px}
+.side-note{margin-top:auto;background:linear-gradient(130deg,var(--pl),var(--gl));border-radius:14px;padding:14px;color:#716b7a;font-size:11px;line-height:1.7}
+main{margin-left:245px;padding:25px 32px;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;color:var(--muted);font-size:12px}
+.right{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-weight:800}
+.menu{display:none;background:white;border:1px solid var(--line);border-radius:9px;padding:8px}
+h1{font-size:25px;margin:0 0 6px}
+h2{font-size:16px;margin:0}
+.sub{font-size:13px;color:var(--muted);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 10px 30px #30213d08}
+.statline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.bubble{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:var(--pl);color:var(--p)}
+.bubble.g{background:var(--gl);color:var(--g)}
+.card strong{display:block;font-size:24px;margin-top:10px}
+.card small{font-size:10px;color:#aaa4b2}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
+.panel{margin-bottom:17px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.head small{color:var(--muted);font-size:10px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--ink);outline:0;font-size:13px}
+.field input:focus,.field select:focus{border-color:var(--p)}
+.btn{border:0;background:linear-gradient(100deg,var(--p),#d83e8b);color:white;font-weight:750;border-radius:10px;padding:12px 16px;width:100%;font-size:13px}
+.btn.green{background:linear-gradient(100deg,#20b984,#11986d)}
+.notice{padding:13px;border-radius:12px;background:linear-gradient(110deg,#fff3f9,#effcf5);font-size:11px;color:#716b7a;line-height:1.7;margin:12px 0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quick button{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;padding:13px;color:var(--ink)}
+.quick button:hover{border-color:#efa4cc;background:#fffafd}
+.quick b{display:block;font-size:12px;margin-top:7px}
+.quick small{font-size:10px;color:var(--muted)}
+.page{display:none}
+.page.active{display:block}
+.empty{text-align:center;padding:25px;color:#a39dab;font-size:12px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:11px}
+.table th{color:#9993a2}
+.footer{text-align:center;color:#aaa4b2;font-size:10px;padding:20px}
+.toast{display:none;position:fixed;bottom:20px;right:20px;background:#292638;color:white;padding:13px 17px;border-radius:11px;font-size:12px;z-index:10;max-width:330px}
+.toast.show{display:block}
+.logout{border:1px solid #f1d7e5;background:#fff5fa;color:#c63d86;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}
+.payrow{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;margin:10px 0;background:#fff}
+.paybrand{min-width:72px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:15px}
+.paybrand.bk{background:#d91d63;color:white}
+.paybrand.ng{background:#f07822;color:white}
+.payinfo{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
+.payinfo b{font-size:12px}
+.payinfo small{font-size:10px;color:var(--muted)}
+.payinfo strong{font-size:15px;letter-spacing:.4px}
+.copybtn{border:0;border-radius:9px;background:var(--pl);color:#bd347c;padding:10px 12px;font-weight:800;font-size:12px;white-space:nowrap}
+.telegram{display:block;text-decoration:none;text-align:center;background:#229ED9;color:white;padding:14px;border-radius:11px;font-weight:800;margin-top:20px}
+@media(max-width:900px){
+aside{transform:translateX(-100%)}
+aside.open{transform:translateX(0)}
+main{margin:0;padding:20px}
+.menu{display:block}
+.cols{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+main{padding:15px}
+.stats{grid-template-columns:1fr 1fr}
+.stats .card:last-child{grid-column:span 2}
+.card,.panel{padding:15px}
+h1{font-size:21px}
+.top{margin-bottom:20px}
+.payrow{gap:8px;padding:9px}
+.paybrand{min-width:55px;font-size:12px}
+.payinfo strong{font-size:13px}
+.copybtn{padding:9px;font-size:11px}
+}
 </style>
 </head>
+
 <body>
+
 <aside id="side">
- <div class="brand"><div class="logo">M</div><div><b>MAHI PANEL</b><small>Social Media Services</small></div></div>
- <div class="label">MAIN MENU</div><nav class="nav">
- <button class="active" data-page="home"><span>⌂</span>ড্যাশবোর্ড</button>
- <button data-page="new"><span>＋</span>নতুন অর্ডার</button>
- <button data-page="history"><span>▤</span>অর্ডার হিস্ট্রি</button>
- <button data-page="services"><span>✦</span>সার্ভিসসমূহ</button>
- <button data-page="funds"><span>◈</span>Add Funds</button></nav>
- <div class="label">ACCOUNT</div><nav class="nav">
- <button data-page="profile"><span>◎</span>প্রোফাইল</button><button data-page="support"><span>☏</span>সাপোর্ট</button></nav>
- <div class="side-note"><b>MAHI PANEL</b><br>আপনার সোশ্যাল মিডিয়া সার্ভিস ম্যানেজমেন্ট প্যানেল।</div>
+<div class="brand">
+<div class="logo">M</div>
+<div><b>MAHI PANEL</b><small>Social Media Services</small></div>
+</div>
+
+<div class="label">MAIN MENU</div>
+<nav class="nav">
+<button class="active" data-page="home"><span>⌂</span>ড্যাশবোর্ড</button>
+<button data-page="new"><span>＋</span>নতুন অর্ডার</button>
+<button data-page="history"><span>▤</span>অর্ডার হিস্ট্রি</button>
+<button data-page="services"><span>✦</span>সার্ভিসসমূহ</button>
+<button data-page="funds"><span>◈</span>Add Funds</button>
+</nav>
+
+<div class="label">ACCOUNT</div>
+<nav class="nav">
+<button data-page="profile"><span>◎</span>প্রোফাইল</button>
+<button data-page="support"><span>☏</span>Customer Care</button>
+</nav>
+
+<div class="side-note">
+<b>MAHI PANEL</b><br>
+আপনার সোশ্যাল মিডিয়া সার্ভিস ম্যানেজমেন্ট প্যানেল।
+</div>
 </aside>
+
 <main>
- <div class="top"><div style="display:flex;align-items:center;gap:12px"><button class="menu" id="menu">☰</button>Pages / <b id="crumb">Dashboard</b></div><div class="right"><span id="userEmail">লোড হচ্ছে...</span><button class="logout" id="logoutBtn" type="button">লগআউট</button><div class="avatar">M</div></div></div>
- <section class="page active" id="home">
- <h1>স্বাগতম, MAHI PANEL-এ! 👋</h1><p class="sub">আপনার অর্ডার এবং সার্ভিস এক জায়গা থেকে পরিচালনা করুন।</p>
- <div class="stats">
- <div class="card"><div class="statline">মোট অর্ডার <span class="bubble">▤</span></div><strong>—</strong><small>ডেটাবেস সংযুক্ত হলে দেখাবে</small></div>
- <div class="card"><div class="statline">ওয়ালেট ব্যালেন্স <span class="bubble g">৳</span></div><strong>৳ ০.০০</strong><small>লাইভ ব্যালেন্সের জন্য অ্যাকাউন্ট সংযোগ প্রয়োজন</small></div>
- <div class="card"><div class="statline">চলমান অর্ডার <span class="bubble">◷</span></div><strong>—</strong><small>ডেটাবেস সংযুক্ত হলে দেখাবে</small></div></div>
- <div class="cols"><div>
- <div class="panel"><div class="head"><h2>দ্রুত নতুন অর্ডার</h2><small>NEW ORDER</small></div>
- <div class="field"><label>সার্ভিস ক্যাটাগরি</label><select id="cat"><option value="">ক্যাটাগরি নির্বাচন করুন</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select></div>
- <div class="field"><label>সার্ভিস</label><select><option>অ্যাডমিন সার্ভিস তালিকা যুক্ত করবেন</option></select></div>
- <div class="field"><label>পোস্ট / প্রোফাইল লিংক</label><input type="url" placeholder="https://..."></div>
- <div class="field"><label>পরিমাণ</label><input type="number" min="1" placeholder="পরিমাণ লিখুন"></div>
- <div class="notice">সার্ভিসের রেট ও অর্ডার প্রসেসিং চালু করতে অ্যাডমিনের API এবং নিরাপদ সার্ভার সংযোগ প্রয়োজন।</div>
- <button class="btn" data-notice="লাইভ অর্ডার চালু করতে নিরাপদ সার্ভার ও Provider API সংযোগ প্রয়োজন।">অর্ডার সাবমিট করুন →</button></div>
- <div class="panel"><div class="head"><h2>সাম্প্রতিক অর্ডার</h2><small>RECENT</small></div><div class="empty">এখনো কোনো অর্ডার দেখানোর জন্য সংযুক্ত হয়নি।</div></div></div>
- <div><div class="panel"><div class="head"><h2>দ্রুত লিংক</h2></div><div class="quick">
- <button data-go="new">🛒<b>নতুন অর্ডার</b><small>সার্ভিস অর্ডার করুন</small></button>
- <button data-go="funds">💳<b>Add Funds</b><small>ব্যালেন্স যোগ করুন</small></button>
- <button data-go="services">✨<b>সার্ভিস</b><small>ক্যাটাগরি দেখুন</small></button>
- <button data-go="support">💬<b>সাপোর্ট</b><small>সহায়তা নিন</small></button></div></div>
- <div class="panel"><h2>গুরুত্বপূর্ণ নোটিশ</h2><div class="notice">প্রতিটি সার্ভিসের মূল্য, শর্ত এবং ডেলিভারি সময় অর্ডারের আগে যাচাই করুন।</div></div></div></div>
- </section>
- <section class="page" id="new"><h1>নতুন অর্ডার</h1><p class="sub">আপনার প্রয়োজনীয় সার্ভিস নির্বাচন করুন।</p><div class="panel" style="max-width:680px">
- <div class="field"><label>ক্যাটাগরি</label><select><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select></div>
- <div class="field"><label>সার্ভিস</label><select><option>অ্যাডমিন সার্ভিস তালিকা যুক্ত করবেন</option></select></div>
- <div class="field"><label>লিংক</label><input placeholder="https://..."></div><div class="field"><label>পরিমাণ</label><input type="number" min="1" placeholder="পরিমাণ"></div>
- <div class="notice">লাইভ অর্ডার চালু করতে নিরাপদ ব্যাকএন্ড, ডেটাবেস এবং SMM provider API যুক্ত করতে হবে।</div><button class="btn" data-notice="অর্ডার গ্রহণের জন্য ব্যাকএন্ড ও API সংযোগ প্রয়োজন।">অর্ডার সাবমিট করুন</button></div></section>
- <section class="page" id="history"><h1>অর্ডার হিস্ট্রি</h1><p class="sub">আপনার আগের অর্ডারগুলোর অবস্থা দেখুন।</p><div class="panel"><table class="table"><tr><th>অর্ডার ID</th><th>সার্ভিস</th><th>পরিমাণ</th><th>মূল্য</th><th>স্ট্যাটাস</th></tr><tr><td colspan="5" class="empty">অর্ডার হিস্ট্রি দেখাতে ডেটাবেস সংযোগ প্রয়োজন।</td></tr></table></div></section>
- <section class="page" id="services"><h1>সার্ভিস ক্যাটাগরি</h1><p class="sub">আপনার প্রয়োজনীয় প্ল্যাটফর্ম নির্বাচন করুন।</p><div class="quick">
- <button><b>♪ TikTok</b><small>সার্ভিস তালিকা অ্যাডমিন যুক্ত করবেন</small></button><button><b>f Facebook</b><small>সার্ভিস তালিকা অ্যাডমিন যুক্ত করবেন</small></button><button><b>◎ Instagram</b><small>সার্ভিস তালিকা অ্যাডমিন যুক্ত করবেন</small></button><button><b>▶ YouTube</b><small>সার্ভিস তালিকা অ্যাডমিন যুক্ত করবেন</small></button></div></section>
- <section class="page" id="funds"><h1>ওয়ালেটে টাকা যোগ করুন</h1><p class="sub">পেমেন্ট অপশন অ্যাডমিন কনফিগার করবেন।</p><div class="panel" style="max-width:620px"><div class="field"><label>পরিমাণ (৳)</label><input type="number" min="1" placeholder="টাকার পরিমাণ"></div><div class="field"><label>পেমেন্ট মাধ্যম</label><select><option>পেমেন্ট মাধ্যম নির্বাচন করুন</option><option>bKash</option><option>Nagad</option></select></div><div class="field"><label>ট্রানজেকশন ID</label><input placeholder="Transaction ID"></div><div class="notice">এখানে এখনো পেমেন্ট গ্রহণ বা যাচাই হয় না। নিরাপদ পেমেন্ট গেটওয়ে ও সার্ভার যাচাই যুক্ত হওয়ার পর ফিচারটি চালু হবে।</div><button class="btn green" data-notice="পেমেন্ট যাচাইয়ের নিরাপদ ব্যবস্থা এখনো সংযুক্ত নয়।">পেমেন্ট তথ্য জমা দিন</button></div></section>
- <section class="page" id="profile"><h1>প্রোফাইল</h1><p class="sub">অ্যাকাউন্ট ব্যবস্থাপনা।</p><div class="panel notice">লগইন করা অ্যাকাউন্টের ইমেইল উপরে দেখানো হচ্ছে।</div></section>
- <section class="page" id="support"><h1>সাপোর্ট সেন্টার</h1><p class="sub">সাহায্য বা প্রশ্নের জন্য অ্যাডমিনের সাথে যোগাযোগ করুন।</p><div class="panel">সাপোর্টের যোগাযোগের তথ্য অ্যাডমিন প্যানেল থেকে যুক্ত করা হবে।</div></section>
- <div class="footer">© MAHI PANEL · Social Media Services</div>
-</main><div class="toast" id="toast"></div>
+<div class="top">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="menu" id="menu">☰</button>
+Pages / <b id="crumb">Dashboard</b>
+</div>
+<div class="right">
+<span id="userEmail">লোড হচ্ছে...</span>
+<button class="logout" id="logoutBtn" type="button">লগআউট</button>
+<div class="avatar">M</div>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<section class="page active" id="home">
+<h1>স্বাগতম, MAHI PANEL-এ! 👋</h1>
+<p class="sub">আপনার অর্ডার এবং সার্ভিস এক জায়গা থেকে পরিচালনা করুন।</p>
+
+<div class="stats">
+<div class="card">
+<div class="statline">মোট অর্ডার <span class="bubble">▤</span></div>
+<strong>—</strong><small>ডেটাবেস সংযোগ প্রয়োজন</small>
+</div>
+<div class="card">
+<div class="statline">ওয়ালেট ব্যালেন্স <span class="bubble g">৳</span></div>
+<strong>৳ ০.০০</strong><small>লাইভ ব্যালেন্স সংযোগ প্রয়োজন</small>
+</div>
+<div class="card">
+<div class="statline">চলমান অর্ডার <span class="bubble">◷</span></div>
+<strong>—</strong><small>ডেটাবেস সংযোগ প্রয়োজন</small>
+</div>
+</div>
+
+<div class="cols">
+<div>
+<div class="panel">
+<div class="head"><h2>দ্রুত নতুন অর্ডার</h2><small>NEW ORDER</small></div>
+<div class="field">
+<label>সার্ভিস ক্যাটাগরি</label>
+<select><option>ক্যাটাগরি নির্বাচন করুন</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select>
+</div>
+<div class="field">
+<label>সার্ভিস</label>
+<select><option>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</option></select>
+</div>
+<div class="field">
+<label>পোস্ট / প্রোফাইল লিংক</label>
+<input type="url" placeholder="https://...">
+</div>
+<div class="field">
+<label>পরিমাণ</label>
+<input type="number" min="1" placeholder="পরিমাণ লিখুন">
+</div>
+<div class="notice">লাইভ অর্ডারের জন্য নিরাপদ সার্ভার ও Provider API সংযোগ প্রয়োজন।</div>
+<button class="btn" data-notice="লাইভ অর্ডার চালু করতে Backend ও Provider API সংযোগ প্রয়োজন।">অর্ডার সাবমিট করুন →</button>
+</div>
+
+<div class="panel">
+<div class="head"><h2>সাম্প্রতিক অর্ডার</h2><small>RECENT</small></div>
+<div class="empty">এখনো কোনো অর্ডার দেখানোর জন্য সংযুক্ত হয়নি।</div>
+</div>
+</div>
+
+<div>
+<div class="panel">
+<div class="head"><h2>দ্রুত লিংক</h2></div>
+<div class="quick">
+<button data-go="new">🛒<b>নতুন অর্ডার</b><small>সার্ভিস অর্ডার করুন</small></button>
+<button data-go="funds">💳<b>Add Funds</b><small>ব্যালেন্স যোগ করুন</small></button>
+<button data-go="services">✨<b>সার্ভিস</b><small>ক্যাটাগরি দেখুন</small></button>
+<button data-go="support">💬<b>Customer Care</b><small>সহায়তা নিন</small></button>
+</div>
+</div>
+<div class="panel">
+<h2>গুরুত্বপূর্ণ নোটিশ</h2>
+<div class="notice">পেমেন্ট করার আগে নম্বর এবং টাকার পরিমাণ ভালোভাবে যাচাই করুন।</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- NEW ORDER -->
+<section class="page" id="new">
+<h1>নতুন অর্ডার</h1>
+<p class="sub">আপনার প্রয়োজনীয় সার্ভিস নির্বাচন করুন।</p>
+<div class="panel" style="max-width:680px">
+<div class="field">
+<label>ক্যাটাগরি</label>
+<select><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select>
+</div>
+<div class="field">
+<label>সার্ভিস</label>
+<select><option>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</option></select>
+</div>
+<div class="field"><label>লিংক</label><input placeholder="https://..."></div>
+<div class="field"><label>পরিমাণ</label><input type="number" min="1" placeholder="পরিমাণ"></div>
+<div class="notice">লাইভ অর্ডার চালু করতে নিরাপদ Backend, ডেটাবেস ও Provider API প্রয়োজন।</div>
+<button class="btn" data-notice="অর্ডার গ্রহণের জন্য Backend ও API সংযোগ প্রয়োজন।">অর্ডার সাবমিট করুন</button>
+</div>
+</section>
+
+<!-- ORDER HISTORY -->
+<section class="page" id="history">
+<h1>অর্ডার হিস্ট্রি</h1>
+<p class="sub">আপনার আগের অর্ডারগুলোর অবস্থা দেখুন।</p>
+<div class="panel">
+<table class="table">
+<tr><th>অর্ডার ID</th><th>সার্ভিস</th><th>পরিমাণ</th><th>মূল্য</th><th>স্ট্যাটাস</th></tr>
+<tr><td colspan="5" class="empty">অর্ডার হিস্ট্রি দেখাতে ডেটাবেস সংযোগ প্রয়োজন।</td></tr>
+</table>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="page" id="services">
+<h1>সার্ভিস ক্যাটাগরি</h1>
+<p class="sub">আপনার প্রয়োজনীয় প্ল্যাটফর্ম নির্বাচন করুন।</p>
+<div class="quick">
+<button><b>♪ TikTok</b><small>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</small></button>
+<button><b>f Facebook</b><small>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</small></button>
+<button><b>◎ Instagram</b><small>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</small></button>
+<button><b>▶ YouTube</b><small>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</small></button>
+</div>
+</section>
+
+<!-- ADD FUNDS -->
+<section class="page" id="funds">
+<h1>ওয়ালেটে টাকা যোগ করুন</h1>
+<p class="sub">সর্বনিম্ন ৫০ টাকা লোড করতে হবে।</p>
+
+<div class="panel" style="max-width:620px">
+<div class="notice">
+<strong>সর্বনিম্ন Add Fund: ৫০ টাকা</strong><br>
+৫০ টাকার কম টাকা যোগ করা যাবে না। প্রথমে নিচের নম্বরে Send Money করুন।
+</div>
+
+<div class="payrow">
+<div class="paybrand bk">bKash</div>
+<div class="payinfo">
+<b>বিকাশ Personal</b><small>Send Money</small>
+<strong>01737082740</strong>
+</div>
+<button class="copybtn" type="button" onclick="copyPay('01737082740')">Copy</button>
+</div>
+
+<div class="payrow">
+<div class="paybrand ng">Nagad</div>
+<div class="payinfo">
+<b>নগদ Personal</b><small>Send Money</small>
+<strong>01737082740</strong>
+</div>
+<button class="copybtn" type="button" onclick="copyPay('01737082740')">Copy</button>
+</div>
+
+<div class="payrow">
+<div class="paybrand ng">Nagad</div>
+<div class="payinfo">
+<b>নগদ Personal</b><small>Send Money</small>
+<strong>01737208277</strong>
+</div>
+<button class="copybtn" type="button" onclick="copyPay('01737208277')">Copy</button>
+</div>
+
+<div class="field">
+<label>কত টাকা যোগ করবেন (সর্বনিম্ন ৫০ টাকা)</label>
+<input id="fundAmount" type="number" min="50" step="1" placeholder="কমপক্ষে ৫০ টাকা">
+</div>
+
+<div class="field">
+<label>পেমেন্ট মাধ্যম</label>
+<select id="fundMethod">
+<option value="">নির্বাচন করুন</option>
+<option>bKash Personal — 01737082740</option>
+<option>Nagad Personal — 01737082740</option>
+<option>Nagad Personal — 01737208277</option>
+</select>
+</div>
+
+<div class="field">
+<label>Transaction ID</label>
+<input id="fundTrx" placeholder="Transaction ID লিখুন">
+</div>
+
+<div class="field">
+<label>পেমেন্ট Screenshot</label>
+<input id="fundProof" type="file" accept="image/*">
+</div>
+
+<div class="notice">
+পেমেন্ট করার পর Transaction ID ও Screenshot দিন। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করবেন। বর্তমানে পেমেন্ট রিকোয়েস্ট সংরক্ষণের Backend যুক্ত করা হয়নি।
+</div>
+
+<button class="btn green" type="button" onclick="checkFundForm()">পেমেন্ট তথ্য জমা দিন</button>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+<h1>আমার প্রোফাইল</h1>
+<p class="sub">আপনার অ্যাকাউন্টের তথ্য।</p>
+<div class="panel" style="max-width:620px">
+<div class="field">
+<label>ইমেইল</label>
+<input id="profileEmail" readonly placeholder="লোড হচ্ছে...">
+</div>
+<div class="notice">অ্যাকাউন্টের তথ্য Supabase Login থেকে দেখানো হবে।</div>
+</div>
+</section>
+
+<!-- CUSTOMER CARE -->
+<section class="page" id="support">
+<h1>Customer Care</h1>
+<p class="sub">যেকোনো সমস্যায় আমাদের সঙ্গে যোগাযোগ করুন।</p>
+<div class="panel" style="max-width:620px;text-align:center;padding:30px 20px">
+<div style="font-size:48px">💬</div>
+<h2>২৪/৭ কাস্টমার সাপোর্ট</h2>
+<p style="color:#898496;font-size:13px;line-height:1.8">
+অর্ডার, পেমেন্ট অথবা অ্যাকাউন্ট সংক্রান্ত সমস্যায় Telegram-এ আমাদের মেসেজ দিন।
+</p>
+<a class="telegram" href="https://t.me/Dihan_24_7" target="_blank" rel="noopener">
+✈ Telegram-এ মেসেজ দিন
+</a>
+<p style="font-size:12px;color:#898496;margin-top:15px">
+Telegram: @Dihan_24_7
+</p>
+</div>
+</section>
+
+<div class="footer">© MAHI PANEL — All Rights Reserved</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const labels={home:"Dashboard",new:"New Order",history:"Order History",services:"Services",funds:"Add Funds",profile:"Profile",support:"Support"};
-function page(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));document.getElementById("crumb").textContent=labels[id]||"Dashboard";document.getElementById("side").classList.remove("open");window.scrollTo(0,0)}
+const labels={
+home:"Dashboard",
+new:"New Order",
+history:"Order History",
+services:"Services",
+funds:"Add Funds",
+profile:"Profile",
+support:"Customer Care"
+};
+
+function page(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
+document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+document.getElementById("crumb").textContent=labels[id]||"Dashboard";
+document.getElementById("side").classList.remove("open");
+window.scrollTo(0,0);
+}
+
 document.querySelectorAll("[data-page]").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(x=>x.addEventListener("click",()=>page(x.dataset.go)));
 document.getElementById("menu").onclick=()=>document.getElementById("side").classList.toggle("open");
-function notify(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3500)}
+
+function notify(msg){
+let t=document.getElementById("toast");
+t.textContent=msg;
+t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),3500);
+}
+
 document.querySelectorAll("[data-notice]").forEach(x=>x.addEventListener("click",()=>notify(x.dataset.notice)));
+
+async function copyPay(number){
+try{
+await navigator.clipboard.writeText(number);
+notify("নম্বর কপি হয়েছে: "+number);
+}catch(e){
+notify("নম্বরটি হাতে কপি করুন: "+number);
+}
+}
+
+function checkFundForm(){
+const amount=Number(document.getElementById("fundAmount").value);
+const method=document.getElementById("fundMethod").value;
+const trx=document.getElementById("fundTrx").value.trim();
+const proof=document.getElementById("fundProof").files[0];
+
+if(!amount||amount<50){
+notify("সর্বনিম্ন ৫০ টাকা Add Fund করতে হবে।");
+return;
+}
+if(!method||!trx||!proof){
+notify("সব পেমেন্ট তথ্য পূরণ করুন।");
+return;
+}
+if(!proof.type.startsWith("image/")){
+notify("শুধু ছবির Screenshot আপলোড করুন।");
+return;
+}
+notify("তথ্য যাচাই হয়েছে, কিন্তু Backend যুক্ত না থাকায় রিকোয়েস্ট জমা হয়নি।");
+}
+
+/* SUPABASE LOGIN */
 </script>
 
-<!-- Supabase authentication: keep this before the closing body and html tags -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const MAHI_SUPABASE_URL = "https://ppjiwhkevqnoaxcpkgcc.supabase.co";
 const MAHI_SUPABASE_ANON_KEY = "sb_publishable_Te55GORkSwjCSB49pTH9vg_rChw3sPd";
+
 const mahiSupabase = window.supabase.createClient(
-  MAHI_SUPABASE_URL,
-  MAHI_SUPABASE_ANON_KEY
+MAHI_SUPABASE_URL,
+MAHI_SUPABASE_ANON_KEY
 );
 
-async function mahiCheckLogin() {
-  const { data, error } = await mahiSupabase.auth.getSession();
-  if (error || !data.session) {
-    window.location.replace("login.html");
-    return;
-  }
-  const email = data.session.user.email || "ব্যবহারকারী";
-  document.getElementById("userEmail").textContent = email;
+async function mahiCheckLogin(){
+const {data,error}=await mahiSupabase.auth.getSession();
+
+if(error||!data.session){
+window.location.replace("login.html");
+return;
 }
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  const { error } = await mahiSupabase.auth.signOut();
-  if (error) {
-    alert("লগআউট করা যায়নি। আবার চেষ্টা করুন।");
-    return;
-  }
-  window.location.replace("login.html");
+
+const email=data.session.user.email||"ব্যবহারকারী";
+document.getElementById("userEmail").textContent=email;
+document.getElementById("profileEmail").value=email;
+}
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+const {error}=await mahiSupabase.auth.signOut();
+
+if(error){
+alert("লগআউট করা যায়নি। আবার চেষ্টা করুন।");
+return;
+}
+window.location.replace("login.html");
 });
+
 mahiCheckLogin();
 </script>
 </body>
-</html>
+ </html>
