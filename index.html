@@ -5,26 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff4fa">
 <title>MAHI PANEL</title>
-
 <style>
-:root{
---p:#e84d9b;--pl:#fff0f7;--g:#18a879;--gl:#e9faf2;
---ink:#28243a;--muted:#898496;--line:#eee9f0;--bg:#faf8fb
-}
+:root{--p:#e84d9b;--pl:#fff0f7;--g:#18a879;--gl:#e9faf2;--ink:#28243a;--muted:#898496;--line:#eee9f0;--bg:#faf8fb}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-aside{
-position:fixed;inset:0 auto 0 0;width:245px;background:#fff;
-border-right:1px solid var(--line);padding:22px 15px;
-display:flex;flex-direction:column;z-index:5;
-transition:.2s
-}
+button,input,select{font:inherit}button{cursor:pointer}
+aside{position:fixed;inset:0 auto 0 0;width:245px;background:#fff;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;z-index:5;transition:.2s;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 28px}
 .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--p),#f49ac8,var(--g));display:grid;place-items:center;color:white;font-weight:900;font-size:20px}
-.brand b{font-size:18px}
-.brand small{display:block;color:var(--muted);font-size:10px}
+.brand b{font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px}
 .label{font-size:10px;color:#aaa4b2;font-weight:800;letter-spacing:1px;padding:12px}
 .nav{display:grid;gap:5px}
 .nav button{border:0;background:transparent;text-align:left;color:#777184;padding:12px;border-radius:11px;font-size:13px}
@@ -36,37 +25,36 @@ main{margin-left:245px;padding:25px 32px;max-width:1500px}
 .right{display:flex;align-items:center;gap:10px}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-weight:800}
 .menu{display:none;background:white;border:1px solid var(--line);border-radius:9px;padding:8px}
-h1{font-size:25px;margin:0 0 6px}
-h2{font-size:16px;margin:0}
+h1{font-size:25px;margin:0 0 6px}h2{font-size:16px;margin:0}
 .sub{font-size:13px;color:var(--muted);margin:0 0 22px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
 .card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 10px 30px #30213d08}
 .statline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
 .bubble{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:var(--pl);color:var(--p)}
 .bubble.g{background:var(--gl);color:var(--g)}
-.card strong{display:block;font-size:24px;margin-top:10px}
-.card small{font-size:10px;color:#aaa4b2}
+.card strong{display:block;font-size:24px;margin-top:10px}.card small{font-size:10px;color:#aaa4b2}
 .cols{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
 .panel{margin-bottom:17px}
 .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .head small{color:var(--muted);font-size:10px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
 .field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--ink);outline:0;font-size:13px}
 .field input:focus,.field select:focus{border-color:var(--p)}
 .btn{border:0;background:linear-gradient(100deg,var(--p),#d83e8b);color:white;font-weight:750;border-radius:10px;padding:12px 16px;width:100%;font-size:13px}
 .btn.green{background:linear-gradient(100deg,#20b984,#11986d)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.small{width:auto;padding:8px 11px;font-size:11px}
+.btn.reject{background:#d95368}
 .notice{padding:13px;border-radius:12px;background:linear-gradient(110deg,#fff3f9,#effcf5);font-size:11px;color:#716b7a;line-height:1.7;margin:12px 0}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .quick button{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;padding:13px;color:var(--ink)}
 .quick button:hover{border-color:#efa4cc;background:#fffafd}
-.quick b{display:block;font-size:12px;margin-top:7px}
-.quick small{font-size:10px;color:var(--muted)}
-.page{display:none}
-.page.active{display:block}
+.quick b{display:block;font-size:12px;margin-top:7px}.quick small{font-size:10px;color:var(--muted)}
+.page{display:none}.page.active{display:block}
 .empty{text-align:center;padding:25px;color:#a39dab;font-size:12px}
-.table{width:100%;border-collapse:collapse}
-.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:11px}
+.table-wrap{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;min-width:550px}
+.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:11px;vertical-align:middle}
 .table th{color:#9993a2}
 .footer{text-align:center;color:#aaa4b2;font-size:10px;padding:20px}
 .toast{display:none;position:fixed;bottom:20px;right:20px;background:#292638;color:white;padding:13px 17px;border-radius:11px;font-size:12px;z-index:10;max-width:330px}
@@ -74,44 +62,22 @@ h2{font-size:16px;margin:0}
 .logout{border:1px solid #f1d7e5;background:#fff5fa;color:#c63d86;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}
 .payrow{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;margin:10px 0;background:#fff}
 .paybrand{min-width:72px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:15px}
-.paybrand.bk{background:#d91d63;color:white}
-.paybrand.ng{background:#f07822;color:white}
+.paybrand.bk{background:#d91d63;color:white}.paybrand.ng{background:#f07822;color:white}
 .payinfo{display:flex;flex:1;flex-direction:column;gap:2px;min-width:0}
-.payinfo b{font-size:12px}
-.payinfo small{font-size:10px;color:var(--muted)}
+.payinfo b{font-size:12px}.payinfo small{font-size:10px;color:var(--muted)}
 .payinfo strong{font-size:15px;letter-spacing:.4px}
 .copybtn{border:0;border-radius:9px;background:var(--pl);color:#bd347c;padding:10px 12px;font-weight:800;font-size:12px;white-space:nowrap}
 .telegram{display:block;text-decoration:none;text-align:center;background:#229ED9;color:white;padding:14px;border-radius:11px;font-weight:800;margin-top:20px}
-@media(max-width:900px){
-aside{transform:translateX(-100%)}
-aside.open{transform:translateX(0)}
-main{margin:0;padding:20px}
-.menu{display:block}
-.cols{grid-template-columns:1fr}
-}
-@media(max-width:560px){
-main{padding:15px}
-.stats{grid-template-columns:1fr 1fr}
-.stats .card:last-child{grid-column:span 2}
-.card,.panel{padding:15px}
-h1{font-size:21px}
-.top{margin-bottom:20px}
-.payrow{gap:8px;padding:9px}
-.paybrand{min-width:55px;font-size:12px}
-.payinfo strong{font-size:13px}
-.copybtn{padding:9px;font-size:11px}
-}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.status.pending{background:#fff4dc;color:#986b12}.status.approved{background:#e6f8ef;color:#16845d}.status.rejected{background:#ffedf0;color:#c43d54}
+@media(max-width:900px){aside{transform:translateX(-100%)}aside.open{transform:translateX(0)}main{margin:0;padding:20px}.menu{display:block}.cols{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:15px}.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:span 2}.card,.panel{padding:15px}h1{font-size:21px}.top{margin-bottom:20px}.payrow{gap:8px;padding:9px}.paybrand{min-width:55px;font-size:12px}.payinfo strong{font-size:13px}.copybtn{padding:9px;font-size:11px}}
 </style>
 </head>
-
 <body>
 
 <aside id="side">
-<div class="brand">
-<div class="logo">M</div>
-<div><b>MAHI PANEL</b><small>Social Media Services</small></div>
-</div>
-
+<div class="brand"><div class="logo">M</div><div><b>MAHI PANEL</b><small>Social Media Services</small></div></div>
 <div class="label">MAIN MENU</div>
 <nav class="nav">
 <button class="active" data-page="home"><span>⌂</span>ড্যাশবোর্ড</button>
@@ -120,24 +86,24 @@ h1{font-size:21px}
 <button data-page="services"><span>✦</span>সার্ভিসসমূহ</button>
 <button data-page="funds"><span>◈</span>Add Funds</button>
 </nav>
-
 <div class="label">ACCOUNT</div>
 <nav class="nav">
 <button data-page="profile"><span>◎</span>প্রোফাইল</button>
 <button data-page="support"><span>☏</span>Customer Care</button>
 </nav>
-
-<div class="side-note">
-<b>MAHI PANEL</b><br>
-আপনার সোশ্যাল মিডিয়া সার্ভিস ম্যানেজমেন্ট প্যানেল।
+<div id="adminMenu" hidden>
+<div class="label">ADMINISTRATION</div>
+<nav class="nav">
+<button data-page="admin"><span>⚙</span>পেমেন্ট ম্যানেজমেন্ট</button>
+</nav>
 </div>
+<div class="side-note"><b>MAHI PANEL</b><br>আপনার সোশ্যাল মিডিয়া সার্ভিস ম্যানেজমেন্ট প্যানেল।</div>
 </aside>
 
 <main>
 <div class="top">
 <div style="display:flex;align-items:center;gap:12px">
-<button class="menu" id="menu">☰</button>
-Pages / <b id="crumb">Dashboard</b>
+<button class="menu" id="menu">☰</button>Pages / <b id="crumb">Dashboard</b>
 </div>
 <div class="right">
 <span id="userEmail">লোড হচ্ছে...</span>
@@ -146,87 +112,45 @@ Pages / <b id="crumb">Dashboard</b>
 </div>
 </div>
 
-<!-- DASHBOARD -->
 <section class="page active" id="home">
 <h1>স্বাগতম, MAHI PANEL-এ! 👋</h1>
 <p class="sub">আপনার অর্ডার এবং সার্ভিস এক জায়গা থেকে পরিচালনা করুন।</p>
-
 <div class="stats">
-<div class="card">
-<div class="statline">মোট অর্ডার <span class="bubble">▤</span></div>
-<strong>—</strong><small>ডেটাবেস সংযোগ প্রয়োজন</small>
+<div class="card"><div class="statline">মোট অর্ডার <span class="bubble">▤</span></div><strong>—</strong><small>অর্ডার ডেটাবেস সংযোগ প্রয়োজন</small></div>
+<div class="card"><div class="statline">ওয়ালেট ব্যালেন্স <span class="bubble g">৳</span></div><strong>৳ ০.০০</strong><small>ওয়ালেট ব্যবস্থা এখনো যুক্ত হয়নি</small></div>
+<div class="card"><div class="statline">চলমান অর্ডার <span class="bubble">◷</span></div><strong>—</strong><small>অর্ডার ডেটাবেস সংযোগ প্রয়োজন</small></div>
 </div>
-<div class="card">
-<div class="statline">ওয়ালেট ব্যালেন্স <span class="bubble g">৳</span></div>
-<strong>৳ ০.০০</strong><small>লাইভ ব্যালেন্স সংযোগ প্রয়োজন</small>
-</div>
-<div class="card">
-<div class="statline">চলমান অর্ডার <span class="bubble">◷</span></div>
-<strong>—</strong><small>ডেটাবেস সংযোগ প্রয়োজন</small>
-</div>
-</div>
-
 <div class="cols">
 <div>
 <div class="panel">
 <div class="head"><h2>দ্রুত নতুন অর্ডার</h2><small>NEW ORDER</small></div>
-<div class="field">
-<label>সার্ভিস ক্যাটাগরি</label>
-<select><option>ক্যাটাগরি নির্বাচন করুন</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select>
-</div>
-<div class="field">
-<label>সার্ভিস</label>
-<select><option>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</option></select>
-</div>
-<div class="field">
-<label>পোস্ট / প্রোফাইল লিংক</label>
-<input type="url" placeholder="https://...">
-</div>
-<div class="field">
-<label>পরিমাণ</label>
-<input type="number" min="1" placeholder="পরিমাণ লিখুন">
-</div>
+<div class="field"><label>সার্ভিস ক্যাটাগরি</label><select><option>ক্যাটাগরি নির্বাচন করুন</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select></div>
+<div class="field"><label>সার্ভিস</label><select><option>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</option></select></div>
+<div class="field"><label>পোস্ট / প্রোফাইল লিংক</label><input type="url" placeholder="https://..."></div>
+<div class="field"><label>পরিমাণ</label><input type="number" min="1" placeholder="পরিমাণ লিখুন"></div>
 <div class="notice">লাইভ অর্ডারের জন্য নিরাপদ সার্ভার ও Provider API সংযোগ প্রয়োজন।</div>
 <button class="btn" data-notice="লাইভ অর্ডার চালু করতে Backend ও Provider API সংযোগ প্রয়োজন।">অর্ডার সাবমিট করুন →</button>
 </div>
-
-<div class="panel">
-<div class="head"><h2>সাম্প্রতিক অর্ডার</h2><small>RECENT</small></div>
-<div class="empty">এখনো কোনো অর্ডার দেখানোর জন্য সংযুক্ত হয়নি।</div>
+<div class="panel"><div class="head"><h2>সাম্প্রতিক অর্ডার</h2><small>RECENT</small></div><div class="empty">এখনো কোনো অর্ডার দেখানোর জন্য সংযুক্ত হয়নি।</div></div>
 </div>
-</div>
-
 <div>
-<div class="panel">
-<div class="head"><h2>দ্রুত লিংক</h2></div>
+<div class="panel"><div class="head"><h2>দ্রুত লিংক</h2></div>
 <div class="quick">
 <button data-go="new">🛒<b>নতুন অর্ডার</b><small>সার্ভিস অর্ডার করুন</small></button>
 <button data-go="funds">💳<b>Add Funds</b><small>ব্যালেন্স যোগ করুন</small></button>
 <button data-go="services">✨<b>সার্ভিস</b><small>ক্যাটাগরি দেখুন</small></button>
 <button data-go="support">💬<b>Customer Care</b><small>সহায়তা নিন</small></button>
-</div>
-</div>
-<div class="panel">
-<h2>গুরুত্বপূর্ণ নোটিশ</h2>
-<div class="notice">পেমেন্ট করার আগে নম্বর এবং টাকার পরিমাণ ভালোভাবে যাচাই করুন।</div>
-</div>
+</div></div>
+<div class="panel"><h2>গুরুত্বপূর্ণ নোটিশ</h2><div class="notice">পেমেন্ট করার আগে নম্বর এবং টাকার পরিমাণ ভালোভাবে যাচাই করুন।</div></div>
 </div>
 </div>
 </section>
 
-<!-- NEW ORDER -->
 <section class="page" id="new">
-<h1>নতুন অর্ডার</h1>
-<p class="sub">আপনার প্রয়োজনীয় সার্ভিস নির্বাচন করুন।</p>
+<h1>নতুন অর্ডার</h1><p class="sub">আপনার প্রয়োজনীয় সার্ভিস নির্বাচন করুন।</p>
 <div class="panel" style="max-width:680px">
-<div class="field">
-<label>ক্যাটাগরি</label>
-<select><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select>
-</div>
-<div class="field">
-<label>সার্ভিস</label>
-<select><option>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</option></select>
-</div>
+<div class="field"><label>ক্যাটাগরি</label><select><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>YouTube</option></select></div>
+<div class="field"><label>সার্ভিস</label><select><option>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</option></select></div>
 <div class="field"><label>লিংক</label><input placeholder="https://..."></div>
 <div class="field"><label>পরিমাণ</label><input type="number" min="1" placeholder="পরিমাণ"></div>
 <div class="notice">লাইভ অর্ডার চালু করতে নিরাপদ Backend, ডেটাবেস ও Provider API প্রয়োজন।</div>
@@ -234,22 +158,13 @@ Pages / <b id="crumb">Dashboard</b>
 </div>
 </section>
 
-<!-- ORDER HISTORY -->
 <section class="page" id="history">
-<h1>অর্ডার হিস্ট্রি</h1>
-<p class="sub">আপনার আগের অর্ডারগুলোর অবস্থা দেখুন।</p>
-<div class="panel">
-<table class="table">
-<tr><th>অর্ডার ID</th><th>সার্ভিস</th><th>পরিমাণ</th><th>মূল্য</th><th>স্ট্যাটাস</th></tr>
-<tr><td colspan="5" class="empty">অর্ডার হিস্ট্রি দেখাতে ডেটাবেস সংযোগ প্রয়োজন।</td></tr>
-</table>
-</div>
+<h1>অর্ডার হিস্ট্রি</h1><p class="sub">আপনার আগের অর্ডারগুলোর অবস্থা দেখুন।</p>
+<div class="panel"><div class="empty">অর্ডার হিস্ট্রি দেখাতে অর্ডার ডেটাবেস সংযোগ প্রয়োজন।</div></div>
 </section>
 
-<!-- SERVICES -->
 <section class="page" id="services">
-<h1>সার্ভিস ক্যাটাগরি</h1>
-<p class="sub">আপনার প্রয়োজনীয় প্ল্যাটফর্ম নির্বাচন করুন।</p>
+<h1>সার্ভিস ক্যাটাগরি</h1><p class="sub">আপনার প্রয়োজনীয় প্ল্যাটফর্ম নির্বাচন করুন।</p>
 <div class="quick">
 <button><b>♪ TikTok</b><small>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</small></button>
 <button><b>f Facebook</b><small>সার্ভিস তালিকা সংযুক্ত হলে দেখাবে</small></button>
@@ -258,153 +173,86 @@ Pages / <b id="crumb">Dashboard</b>
 </div>
 </section>
 
-<!-- ADD FUNDS -->
 <section class="page" id="funds">
-<h1>ওয়ালেটে টাকা যোগ করুন</h1>
-<p class="sub">সর্বনিম্ন ৫০ টাকা লোড করতে হবে।</p>
-
+<h1>ওয়ালেটে টাকা যোগ করুন</h1><p class="sub">সর্বনিম্ন ৫০ টাকা লোড করতে হবে।</p>
 <div class="panel" style="max-width:620px">
-<div class="notice">
-<strong>সর্বনিম্ন Add Fund: ৫০ টাকা</strong><br>
-৫০ টাকার কম টাকা যোগ করা যাবে না। প্রথমে নিচের নম্বরে Send Money করুন।
+<div class="notice"><strong>সর্বনিম্ন Add Fund: ৫০ টাকা</strong><br>প্রথমে নিচের নম্বরে Send Money করুন। তারপর পেমেন্টের তথ্য জমা দিন।</div>
+<div class="payrow"><div class="paybrand bk">bKash</div><div class="payinfo"><b>বিকাশ Personal</b><small>Send Money</small><strong>01737082740</strong></div><button class="copybtn" type="button" onclick="copyPay('01737082740')">Copy</button></div>
+<div class="payrow"><div class="paybrand ng">Nagad</div><div class="payinfo"><b>নগদ Personal</b><small>Send Money</small><strong>01737082740</strong></div><button class="copybtn" type="button" onclick="copyPay('01737082740')">Copy</button></div>
+<div class="payrow"><div class="paybrand ng">Nagad</div><div class="payinfo"><b>নগদ Personal</b><small>Send Money</small><strong>01737208277</strong></div><button class="copybtn" type="button" onclick="copyPay('01737208277')">Copy</button></div>
+<div class="field"><label>কত টাকা যোগ করবেন (সর্বনিম্ন ৫০ টাকা)</label><input id="fundAmount" type="number" min="50" step="1" placeholder="কমপক্ষে ৫০ টাকা"></div>
+<div class="field"><label>পেমেন্ট মাধ্যম</label><select id="fundMethod"><option value="">নির্বাচন করুন</option><option>bKash Personal — 01737082740</option><option>Nagad Personal — 01737082740</option><option>Nagad Personal — 01737208277</option></select></div>
+<div class="field"><label>Transaction ID</label><input id="fundTrx" maxlength="100" placeholder="Transaction ID লিখুন"></div>
+<div class="field"><label>পেমেন্ট Screenshot (সর্বোচ্চ ৫ MB)</label><input id="fundProof" type="file" accept="image/jpeg,image/png,image/webp"></div>
+<div class="notice">পেমেন্ট করার পর Transaction ID ও Screenshot জমা দিন। অ্যাডমিন যাচাই করে রিকোয়েস্ট Approve বা Reject করবেন।</div>
+<button class="btn green" id="fundSubmitBtn" type="button" onclick="checkFundForm()">পেমেন্ট তথ্য জমা দিন</button>
 </div>
-
-<div class="payrow">
-<div class="paybrand bk">bKash</div>
-<div class="payinfo">
-<b>বিকাশ Personal</b><small>Send Money</small>
-<strong>01737082740</strong>
-</div>
-<button class="copybtn" type="button" onclick="copyPay('01737082740')">Copy</button>
-</div>
-
-<div class="payrow">
-<div class="paybrand ng">Nagad</div>
-<div class="payinfo">
-<b>নগদ Personal</b><small>Send Money</small>
-<strong>01737082740</strong>
-</div>
-<button class="copybtn" type="button" onclick="copyPay('01737082740')">Copy</button>
-</div>
-
-<div class="payrow">
-<div class="paybrand ng">Nagad</div>
-<div class="payinfo">
-<b>নগদ Personal</b><small>Send Money</small>
-<strong>01737208277</strong>
-</div>
-<button class="copybtn" type="button" onclick="copyPay('01737208277')">Copy</button>
-</div>
-
-<div class="field">
-<label>কত টাকা যোগ করবেন (সর্বনিম্ন ৫০ টাকা)</label>
-<input id="fundAmount" type="number" min="50" step="1" placeholder="কমপক্ষে ৫০ টাকা">
-</div>
-
-<div class="field">
-<label>পেমেন্ট মাধ্যম</label>
-<select id="fundMethod">
-<option value="">নির্বাচন করুন</option>
-<option>bKash Personal — 01737082740</option>
-<option>Nagad Personal — 01737082740</option>
-<option>Nagad Personal — 01737208277</option>
-</select>
-</div>
-
-<div class="field">
-<label>Transaction ID</label>
-<input id="fundTrx" placeholder="Transaction ID লিখুন">
-</div>
-
-<div class="field">
-<label>পেমেন্ট Screenshot</label>
-<input id="fundProof" type="file" accept="image/*">
-</div>
-
-<div class="notice">
-পেমেন্ট করার পর Transaction ID ও Screenshot দিন। অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করবেন। বর্তমানে পেমেন্ট রিকোয়েস্ট সংরক্ষণের Backend যুক্ত করা হয়নি।
-</div>
-
-<button class="btn green" type="button" onclick="checkFundForm()">পেমেন্ট তথ্য জমা দিন</button>
+<div class="panel" style="max-width:900px;margin-top:18px">
+<div class="head"><h2>আমার পেমেন্ট রিকোয়েস্ট</h2><button class="copybtn" onclick="loadMyPayments()">Refresh</button></div>
+<div id="myPayments"><div class="empty">তথ্য লোড হচ্ছে...</div></div>
 </div>
 </section>
 
-<!-- PROFILE -->
 <section class="page" id="profile">
-<h1>আমার প্রোফাইল</h1>
-<p class="sub">আপনার অ্যাকাউন্টের তথ্য।</p>
+<h1>আমার প্রোফাইল</h1><p class="sub">আপনার অ্যাকাউন্টের তথ্য।</p>
 <div class="panel" style="max-width:620px">
-<div class="field">
-<label>ইমেইল</label>
-<input id="profileEmail" readonly placeholder="লোড হচ্ছে...">
-</div>
-<div class="notice">অ্যাকাউন্টের তথ্য Supabase Login থেকে দেখানো হবে।</div>
+<div class="field"><label>ইমেইল</label><input id="profileEmail" readonly placeholder="লোড হচ্ছে..."></div>
+<div class="notice">আপনার অ্যাকাউন্ট Supabase Login-এর সঙ্গে যুক্ত।</div>
 </div>
 </section>
 
-<!-- CUSTOMER CARE -->
 <section class="page" id="support">
-<h1>Customer Care</h1>
-<p class="sub">যেকোনো সমস্যায় আমাদের সঙ্গে যোগাযোগ করুন।</p>
+<h1>Customer Care</h1><p class="sub">যেকোনো সমস্যায় আমাদের সঙ্গে যোগাযোগ করুন।</p>
 <div class="panel" style="max-width:620px;text-align:center;padding:30px 20px">
-<div style="font-size:48px">💬</div>
-<h2>২৪/৭ কাস্টমার সাপোর্ট</h2>
-<p style="color:#898496;font-size:13px;line-height:1.8">
-অর্ডার, পেমেন্ট অথবা অ্যাকাউন্ট সংক্রান্ত সমস্যায় Telegram-এ আমাদের মেসেজ দিন।
-</p>
-<a class="telegram" href="https://t.me/Dihan_24_7" target="_blank" rel="noopener">
-✈ Telegram-এ মেসেজ দিন
-</a>
-<p style="font-size:12px;color:#898496;margin-top:15px">
-Telegram: @Dihan_24_7
-</p>
+<div style="font-size:48px">💬</div><h2>কাস্টমার সাপোর্ট</h2>
+<p style="color:#898496;font-size:13px;line-height:1.8">অর্ডার, পেমেন্ট অথবা অ্যাকাউন্ট সংক্রান্ত সমস্যায় Telegram-এ আমাদের মেসেজ দিন।</p>
+<a class="telegram" href="https://t.me/Dihan_24_7" target="_blank" rel="noopener">✈ Telegram-এ মেসেজ দিন</a>
+<p style="font-size:12px;color:#898496;margin-top:15px">Telegram: @Dihan_24_7</p>
+</div>
+</section>
+
+<section class="page" id="admin">
+<h1>পেমেন্ট ম্যানেজমেন্ট</h1><p class="sub">কাস্টমারদের পেমেন্ট রিকোয়েস্ট যাচাই করুন।</p>
+<div class="panel">
+<div class="head"><h2>সব পেমেন্ট রিকোয়েস্ট</h2><button class="copybtn" onclick="loadAdminPayments()">Refresh</button></div>
+<div class="notice">Approve/Reject করলে রিকোয়েস্টের Status পরিবর্তন হবে। এটি নিজে থেকে ওয়ালেট ব্যালেন্স যোগ করে না।</div>
+<div id="adminPayments"><div class="empty">তথ্য লোড হচ্ছে...</div></div>
 </div>
 </section>
 
 <div class="footer">© MAHI PANEL — All Rights Reserved</div>
 </main>
-
 <div class="toast" id="toast"></div>
 
 <script>
-const labels={
-home:"Dashboard",
-new:"New Order",
-history:"Order History",
-services:"Services",
-funds:"Add Funds",
-profile:"Profile",
-support:"Customer Care"
-};
+const labels={home:"Dashboard",new:"New Order",history:"Order History",services:"Services",funds:"Add Funds",profile:"Profile",support:"Customer Care",admin:"Payment Management"};
 
 function page(id){
+if(id==="admin" && document.getElementById("adminMenu").hidden){
+notify("এই পেজটি শুধু অ্যাডমিনের জন্য।");return;
+}
 document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
 document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
 document.getElementById("crumb").textContent=labels[id]||"Dashboard";
 document.getElementById("side").classList.remove("open");
 window.scrollTo(0,0);
+if(id==="funds")loadMyPayments();
+if(id==="admin")loadAdminPayments();
 }
-
 document.querySelectorAll("[data-page]").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(x=>x.addEventListener("click",()=>page(x.dataset.go)));
 document.getElementById("menu").onclick=()=>document.getElementById("side").classList.toggle("open");
 
 function notify(msg){
-let t=document.getElementById("toast");
-t.textContent=msg;
-t.classList.add("show");
-setTimeout(()=>t.classList.remove("show"),3500);
+const t=document.getElementById("toast");
+t.textContent=msg;t.classList.add("show");
+setTimeout(()=>t.classList.remove("show"),4000);
 }
-
 document.querySelectorAll("[data-notice]").forEach(x=>x.addEventListener("click",()=>notify(x.dataset.notice)));
 
 async function copyPay(number){
-try{
-await navigator.clipboard.writeText(number);
-notify("নম্বর কপি হয়েছে: "+number);
-}catch(e){
-notify("নম্বরটি হাতে কপি করুন: "+number);
-}
+try{await navigator.clipboard.writeText(number);notify("নম্বর কপি হয়েছে: "+number);}
+catch(e){notify("নম্বরটি হাতে কপি করুন: "+number);}
 }
 
 function checkFundForm(){
@@ -412,59 +260,157 @@ const amount=Number(document.getElementById("fundAmount").value);
 const method=document.getElementById("fundMethod").value;
 const trx=document.getElementById("fundTrx").value.trim();
 const proof=document.getElementById("fundProof").files[0];
-
-if(!amount||amount<50){
-notify("সর্বনিম্ন ৫০ টাকা Add Fund করতে হবে।");
-return;
+if(!amount||amount<50){notify("সর্বনিম্ন ৫০ টাকা Add Fund করতে হবে।");return;}
+if(!Number.isFinite(amount)||amount>1000000){notify("সঠিক টাকার পরিমাণ লিখুন।");return;}
+if(!method||!trx||!proof){notify("সব পেমেন্ট তথ্য পূরণ করুন।");return;}
+if(!["image/jpeg","image/png","image/webp"].includes(proof.type)){notify("JPG, PNG অথবা WEBP Screenshot দিন।");return;}
+if(proof.size>5*1024*1024){notify("Screenshot সর্বোচ্চ ৫ MB হতে পারবে।");return;}
+if(!window.mahiSubmitFundRequest){notify("Supabase সংযোগ প্রস্তুত হয়নি। আবার চেষ্টা করুন।");return;}
+window.mahiSubmitFundRequest(amount,method,trx,proof);
 }
-if(!method||!trx||!proof){
-notify("সব পেমেন্ট তথ্য পূরণ করুন।");
-return;
-}
-if(!proof.type.startsWith("image/")){
-notify("শুধু ছবির Screenshot আপলোড করুন।");
-return;
-}
-notify("তথ্য যাচাই হয়েছে, কিন্তু Backend যুক্ত না থাকায় রিকোয়েস্ট জমা হয়নি।");
-}
-
-/* SUPABASE LOGIN */
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const MAHI_SUPABASE_URL = "https://ppjiwhkevqnoaxcpkgcc.supabase.co";
-const MAHI_SUPABASE_ANON_KEY = "sb_publishable_Te55GORkSwjCSB49pTH9vg_rChw3sPd";
+const MAHI_SUPABASE_URL="https://ppjiwhkevqnoaxcpkgcc.supabase.co";
+const MAHI_SUPABASE_ANON_KEY="sb_publishable_Te55GORkSwjCSB49pTH9vg_rChw3sPd";
+const mahiSupabase=window.supabase.createClient(MAHI_SUPABASE_URL,MAHI_SUPABASE_ANON_KEY);
 
-const mahiSupabase = window.supabase.createClient(
-MAHI_SUPABASE_URL,
-MAHI_SUPABASE_ANON_KEY
-);
+function safeText(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function statusLabel(status){
+const map={pending:"Pending",approved:"Approved",rejected:"Rejected"};
+return '<span class="status '+safeText(status)+'">'+(map[status]||safeText(status))+'</span>';
+}
+function formatDate(value){
+return new Date(value).toLocaleString("bn-BD");
+}
+
+window.mahiSubmitFundRequest=async function(amount,method,trx,proof){
+const button=document.getElementById("fundSubmitBtn");
+button.disabled=true;button.textContent="জমা হচ্ছে...";
+let uploadedPath=null;
+try{
+const {data:{session},error:sessionError}=await mahiSupabase.auth.getSession();
+if(sessionError||!session)throw new Error("সেশন শেষ হয়েছে। আবার লগইন করুন।");
+
+const user=session.user;
+const ext=proof.type==="image/png"?"png":proof.type==="image/webp"?"webp":"jpg";
+const filePath=user.id+"/"+Date.now()+"-"+crypto.randomUUID()+"."+ext;
+
+const {error:uploadError}=await mahiSupabase.storage.from("payment-proofs").upload(filePath,proof,{contentType:proof.type,upsert:false});
+if(uploadError)throw uploadError;
+uploadedPath=filePath;
+
+const {error:insertError}=await mahiSupabase.from("payment_requests").insert({
+user_id:user.id,
+amount:amount,
+payment_method:method,
+transaction_id:trx,
+proof_path:filePath
+});
+if(insertError)throw insertError;
+
+document.getElementById("fundAmount").value="";
+document.getElementById("fundMethod").value="";
+document.getElementById("fundTrx").value="";
+document.getElementById("fundProof").value="";
+notify("পেমেন্ট রিকোয়েস্ট জমা হয়েছে। অ্যাডমিন যাচাই করবেন।");
+await loadMyPayments();
+}catch(error){
+console.error(error);
+if(uploadedPath){
+await mahiSupabase.storage.from("payment-proofs").remove([uploadedPath]);
+}
+notify("জমা হয়নি: "+(error.message||"আবার চেষ্টা করুন।"));
+}finally{
+button.disabled=false;button.textContent="পেমেন্ট তথ্য জমা দিন";
+}
+};
+
+async function loadMyPayments(){
+const box=document.getElementById("myPayments");
+if(!box)return;
+box.innerHTML='<div class="empty">লোড হচ্ছে...</div>';
+try{
+const {data,error}=await mahiSupabase.from("payment_requests")
+.select("id,amount,payment_method,transaction_id,status,created_at")
+.order("created_at",{ascending:false}).limit(30);
+if(error)throw error;
+if(!data||!data.length){box.innerHTML='<div class="empty">এখনো কোনো পেমেন্ট রিকোয়েস্ট নেই।</div>';return;}
+box.innerHTML='<div class="table-wrap"><table class="table"><tr><th>তারিখ</th><th>পরিমাণ</th><th>মাধ্যম</th><th>Transaction ID</th><th>Status</th></tr>'+
+data.map(r=>'<tr><td>'+safeText(formatDate(r.created_at))+'</td><td>৳'+safeText(r.amount)+'</td><td>'+safeText(r.payment_method)+'</td><td>'+safeText(r.transaction_id)+'</td><td>'+statusLabel(r.status)+'</td></tr>').join("")+
+'</table></div>';
+}catch(error){
+console.error(error);
+box.innerHTML='<div class="empty">রিকোয়েস্ট লোড করা যায়নি: '+safeText(error.message)+'</div>';
+}
+}
+
+async function loadAdminPayments(){
+const box=document.getElementById("adminPayments");
+if(!box)return;
+box.innerHTML='<div class="empty">লোড হচ্ছে...</div>';
+try{
+const {data,error}=await mahiSupabase.from("payment_requests")
+.select("id,user_id,amount,payment_method,transaction_id,proof_path,status,created_at")
+.order("created_at",{ascending:false}).limit(100);
+if(error)throw error;
+if(!data||!data.length){box.innerHTML='<div class="empty">এখনো কোনো পেমেন্ট রিকোয়েস্ট নেই।</div>';return;}
+
+let html='<div class="table-wrap"><table class="table"><tr><th>তারিখ / User</th><th>পরিমাণ</th><th>মাধ্যম</th><th>Transaction ID</th><th>Screenshot</th><th>Status / Action</th></tr>';
+for(const r of data){
+const {data:photoData,error:photoError}=await mahiSupabase.storage.from("payment-proofs").createSignedUrl(r.proof_path,300);
+const photoLink=!photoError&&photoData?.signedUrl?'<a href="'+safeText(photoData.signedUrl)+'" target="_blank" rel="noopener">ছবি দেখুন</a>':"ছবি পাওয়া যায়নি";
+let actions="";
+if(r.status==="pending"){
+actions='<button class="btn small" onclick="updatePaymentStatus(\''+safeText(r.id)+'\',\'approved\')">Approve</button> <button class="btn small reject" onclick="updatePaymentStatus(\''+safeText(r.id)+'\',\'rejected\')">Reject</button>';
+}else{actions=statusLabel(r.status);}
+html+='<tr><td>'+safeText(formatDate(r.created_at))+'<br><small>'+safeText(r.user_id)+'</small></td><td>৳'+safeText(r.amount)+'</td><td>'+safeText(r.payment_method)+'</td><td>'+safeText(r.transaction_id)+'</td><td>'+photoLink+'</td><td>'+actions+'</td></tr>';
+}
+box.innerHTML=html+'</table></div>';
+}catch(error){
+console.error(error);
+box.innerHTML='<div class="empty">অ্যাডমিন তথ্য লোড করা যায়নি: '+safeText(error.message)+'</div>';
+}
+}
+
+async function updatePaymentStatus(id,status){
+if(!confirm(status==="approved"?"এই পেমেন্ট Approve করবেন?":"এই পেমেন্ট Reject করবেন?"))return;
+try{
+const {error}=await mahiSupabase.from("payment_requests").update({status:status}).eq("id",id);
+if(error)throw error;
+notify("পেমেন্ট Status আপডেট হয়েছে।");
+await loadAdminPayments();
+}catch(error){
+console.error(error);
+notify("Status আপডেট হয়নি: "+error.message);
+}
+}
 
 async function mahiCheckLogin(){
 const {data,error}=await mahiSupabase.auth.getSession();
+if(error||!data.session){window.location.replace("login.html");return;}
+const user=data.session.user;
+document.getElementById("userEmail").textContent=user.email||"ব্যবহারকারী";
+document.getElementById("profileEmail").value=user.email||"";
 
-if(error||!data.session){
-window.location.replace("login.html");
-return;
+const {data:profile,error:profileError}=await mahiSupabase.from("profiles")
+.select("role").eq("id",user.id).maybeSingle();
+
+if(!profileError&&profile&&profile.role==="admin"){
+document.getElementById("adminMenu").hidden=false;
 }
-
-const email=data.session.user.email||"ব্যবহারকারী";
-document.getElementById("userEmail").textContent=email;
-document.getElementById("profileEmail").value=email;
+await loadMyPayments();
 }
 
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
 const {error}=await mahiSupabase.auth.signOut();
-
-if(error){
-alert("লগআউট করা যায়নি। আবার চেষ্টা করুন।");
-return;
-}
+if(error){alert("লগআউট করা যায়নি। আবার চেষ্টা করুন।");return;}
 window.location.replace("login.html");
 });
-
 mahiCheckLogin();
 </script>
 </body>
- </html>
+                                                  </html>
