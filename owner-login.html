@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAHI PANEL - OWNER LOGIN</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#fff0f7,#e9faf2);font-family:Arial;color:#292438}
+.card{width:100%;max-width:410px;background:white;padding:30px;border-radius:22px;box-shadow:0 12px 40px #0001}
+.logo{width:65px;height:65px;margin:auto;border-radius:20px;background:#e84d9b;color:white;display:grid;place-items:center;font-size:30px;font-weight:bold}
+h2,p{text-align:center}
+label{display:block;margin:20px 0 8px;font-weight:bold}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:11px;font-size:15px}
+button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:11px;background:#18a879;color:white;font-size:16px;font-weight:bold}
+#msg{margin-top:15px;padding:12px;background:#fff0f7;border-radius:9px;font-size:13px;text-align:center;overflow-wrap:anywhere}
+a{display:block;text-align:center;margin-top:20px;color:#d83e8d;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">M</div>
+<h2>MAHI PANEL</h2>
+<p>OWNER LOGIN</p>
+<form id="loginForm">
+<label>Owner Email</label>
+<input id="email" type="email" required placeholder="Owner Email">
+<label>পাসওয়ার্ড</label>
+<input id="password" type="password" required placeholder="Password">
+<button id="btn">OWNER LOGIN</button>
+</form>
+<div id="msg">শুধু অনুমোদিত Owner প্রবেশ করতে পারবেন।</div>
+<a href="login.html">কাস্টমার লগইন</a>
+</div>
+<script>
+const db=window.supabase.createClient(
+"https://ppjiwhkevqnoaxcpkgcc.supabase.co",
+"sb_publishable_Te55GORkSwjCSB49pTH9vg_rChw3sPd"
+);
+const form=document.getElementById("loginForm");
+const msg=document.getElementById("msg");
+const btn=document.getElementById("btn");
+
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+btn.disabled=true;
+msg.textContent="যাচাই হচ্ছে...";
+try{
+const {data,error}=await db.auth.signInWithPassword({
+email:document.getElementById("email").value.trim(),
+password:document.getElementById("password").value
+});
+if(error)throw error;
+const {data:profile,error:pe}=await db.from("profiles")
+.select("role").eq("id",data.user.id).maybeSingle();
+if(pe)throw pe;
+if(!profile||!["admin","owner"].includes(String(profile.role).toLowerCase())){
+await db.auth.signOut();
+throw new Error("Owner অনুমতি নেই।");
+}
+msg.textContent="লগইন সফল!";
+window.location.replace("admin.html");
+}catch(err){
+msg.textContent="সমস্যা: "+err.message;
+btn.disabled=false;
+}
+});
+</script>
+</body>
+</html>
