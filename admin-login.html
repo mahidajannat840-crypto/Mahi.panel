@@ -1,11 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f7">
 <title>MAHI PANEL - Admin Login</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -14,47 +15,54 @@ body{
  font-family:Arial,sans-serif;color:#292438
 }
 .card{
- width:100%;max-width:400px;background:white;padding:28px;
- border-radius:20px;box-shadow:0 10px 35px #0001
+ width:100%;max-width:410px;background:#fff;padding:30px;
+ border-radius:22px;box-shadow:0 12px 40px #0001
 }
 .logo{
- width:60px;height:60px;margin:auto;border-radius:18px;
+ width:65px;height:65px;margin:auto;border-radius:20px;
  background:#e84d9b;color:white;display:grid;
- place-items:center;font-size:28px;font-weight:bold
+ place-items:center;font-size:30px;font-weight:bold
 }
-h2{text-align:center;margin-bottom:5px}
-p{text-align:center;color:#888;font-size:13px}
-label{display:block;margin:18px 0 7px;font-weight:bold;font-size:13px}
+h2{text-align:center;margin:15px 0 5px}
+.subtitle{text-align:center;color:#888;font-size:13px}
+label{display:block;margin:20px 0 8px;font-weight:bold;font-size:14px}
 input{
- width:100%;padding:13px;border:1px solid #ddd;
- border-radius:10px;font-size:15px
+ width:100%;padding:14px;border:1px solid #ddd;
+ border-radius:11px;font-size:15px;outline:none
 }
+input:focus{border-color:#e84d9b}
 button{
  width:100%;padding:14px;margin-top:22px;border:0;
- border-radius:10px;background:#18a879;color:white;
+ border-radius:11px;background:#18a879;color:white;
  font-size:16px;font-weight:bold;cursor:pointer
 }
 button:disabled{opacity:.6}
 #msg{
- margin-top:15px;padding:10px;background:#fff0f7;
- border-radius:8px;font-size:13px;text-align:center
+ margin-top:15px;padding:12px;background:#fff0f7;
+ border-radius:9px;font-size:13px;text-align:center;
+ overflow-wrap:anywhere
 }
-a{display:block;text-align:center;margin-top:20px;color:#d83e8d;text-decoration:none;font-size:13px}
+a{
+ display:block;text-align:center;margin-top:20px;
+ color:#d83e8d;text-decoration:none;font-size:13px
+}
 </style>
 </head>
-<body>
 
+<body>
 <div class="card">
  <div class="logo">M</div>
  <h2>MAHI PANEL</h2>
- <p>ADMINISTRATOR LOGIN</p>
+ <p class="subtitle">ADMINISTRATOR LOGIN</p>
 
  <form id="loginForm">
   <label>অ্যাডমিন ইমেইল</label>
-  <input id="email" type="email" placeholder="Admin Email" required>
+  <input id="email" type="email"
+   placeholder="Admin Email" autocomplete="username" required>
 
   <label>পাসওয়ার্ড</label>
-  <input id="password" type="password" placeholder="Password" required>
+  <input id="password" type="password"
+   placeholder="Password" autocomplete="current-password" required>
 
   <button id="loginBtn" type="submit">অ্যাডমিন লগইন</button>
  </form>
@@ -71,46 +79,28 @@ const SUPABASE_KEY =
 "sb_publishable_Te55GORkSwjCSB49pTH9vg_rChw3sPd";
 
 const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
+ SUPABASE_URL, SUPABASE_KEY
 );
 
+const form = document.getElementById("loginForm");
 const msg = document.getElementById("msg");
 const btn = document.getElementById("loginBtn");
 
-async function checkAdmin(){
- const {data} = await db.auth.getSession();
-
- if(!data.session) return;
-
- const {data:profile} = await db
-  .from("profiles")
-  .select("role")
-  .eq("id",data.session.user.id)
-  .maybeSingle();
-
- if(profile && profile.role === "admin"){
-  location.href = "admin.html";
- }
-}
-
-document.getElementById("loginForm")
-.addEventListener("submit",async function(e){
-
+form.addEventListener("submit", async function(e){
  e.preventDefault();
 
  btn.disabled = true;
  btn.textContent = "যাচাই হচ্ছে...";
+ msg.textContent = "অ্যাকাউন্ট যাচাই করা হচ্ছে...";
 
- try{
-  const email =
-   document.getElementById("email").value.trim();
+ try {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-  const password =
-   document.getElementById("password").value;
-
-  const {data,error} = await db.auth
-   .signInWithPassword({email,password});
+  const {data,error} = await db.auth.signInWithPassword({
+   email: email,
+   password: password
+  });
 
   if(error) throw error;
 
@@ -124,24 +114,18 @@ document.getElementById("loginForm")
 
   if(!profile || profile.role !== "admin"){
    await db.auth.signOut();
-   throw new Error("এই অ্যাকাউন্ট Admin নয়!");
+   throw new Error("এই অ্যাকাউন্টে Admin অনুমতি নেই।");
   }
 
-  msg.textContent = "লগইন সফল!";
+  msg.textContent = "লগইন সফল! ড্যাশবোর্ডে নেওয়া হচ্ছে...";
+  window.location.replace("admin.html");
 
-  location.href = "admin.html";
-
- }catch(error){
-
+ } catch(error) {
   msg.textContent = "সমস্যা: " + error.message;
-
   btn.disabled = false;
   btn.textContent = "অ্যাডমিন লগইন";
  }
 });
-
-checkAdmin();
 </script>
-
 </body>
 </html>
