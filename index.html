@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff4fa">
 <title>MAHI PANEL</title>
 <style>
@@ -11,10 +12,11 @@ aside{position:fixed;inset:0 auto 0 0;width:245px;background:white;border-right:
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 28px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--p),#f49ac8,var(--g));display:grid;place-items:center;color:white;font-weight:900;font-size:20px}.brand b{font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px}
 .label{font-size:10px;color:#aaa4b2;font-weight:800;letter-spacing:1px;padding:12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;color:#777184;padding:12px;border-radius:11px;font-size:13px}.nav button.active,.nav button:hover{background:var(--pl);color:#c63d86;font-weight:700}.nav span{display:inline-block;width:27px;font-size:16px}.side-note{margin-top:auto;background:linear-gradient(130deg,var(--pl),var(--gl));border-radius:14px;padding:14px;color:#716b7a;font-size:11px;line-height:1.7}
 main{margin-left:245px;padding:25px 32px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;color:var(--muted);font-size:12px}.right{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-weight:800}.menu{display:none;background:white;border:1px solid var(--line);border-radius:9px;padding:8px}
-h1{font-size:25px;margin:0 0 6px}h2{font-size:16px;margin:0}.sub{font-size:13px;color:var(--muted);margin:0 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 10px 30px #30213d08}.statline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.bubble{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:var(--pl);color:var(--p)}.bubble.g{background:var(--gl);color:var(--g)}.card strong{display:block;font-size:24px;margin-top:10px}.card small{font-size:10px;color:#aaa4b2}.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}.panel{margin-bottom:17px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.head small{color:var(--muted);font-size:10px}.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--ink);outline:0;font-size:13px}.field input:focus,.field select:focus{border-color:var(--p)}.btn{border:0;background:linear-gradient(100deg,var(--p),#d83e8b);color:white;font-weight:750;border-radius:10px;padding:12px 16px;width:100%;font-size:13px}.btn.green{background:linear-gradient(100deg,#20b984,#11986d)}.notice{padding:13px;border-radius:12px;background:linear-gradient(110deg,#fff3f9,#effcf5);font-size:11px;color:#716b7a;line-height:1.7;margin:12px 0}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;padding:13px;color:var(--ink)}.quick button:hover{border-color:#efa4cc;background:#fffafd}.quick b{display:block;font-size:12px;margin-top:7px}.quick small{font-size:10px;color:var(--muted)}.page{display:none}.page.active{display:block}.empty{text-align:center;padding:25px;color:#a39dab;font-size:12px}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:11px}.table th{color:#9993a2}.footer{text-align:center;color:#aaa4b2;font-size:10px;padding:20px}.toast{display:none;position:fixed;bottom:20px;right:20px;background:#292638;color:white;padding:13px 17px;border-radius:11px;font-size:12px;z-index:8;max-width:330px}.toast.show{display:block}
+h1{font-size:25px;margin:0 0 6px}h2{font-size:16px;margin:0}.sub{font-size:13px;color:var(--muted);margin:0 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 10px 30px #30213d08}.statline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.bubble{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:var(--pl);color:var(--p)}.bubble.g{background:var(--gl);color:var(--g)}.card strong{display:block;font-size:24px;margin-top:10px}.card small{font-size:10px;color:#aaa4b2}.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}.panel{margin-bottom:17px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.head small{color:var(--muted);font-size:10px}.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;color:var(--ink);outline:0;font-size:13px}.field input:focus,.field select:focus{border-color:var(--p)}.btn{border:0;background:linear-gradient(100deg,var(--p),#d83e8b);color:white;font-weight:750;border-radius:10px;padding:12px 16px;width:100%;font-size:13px}.btn.green{background:linear-gradient(100deg,#20b984,#11986d)}.notice{padding:13px;border-radius:12px;background:linear-gradient(110deg,#fff3f9,#effcf5);font-size:11px;color:#716b7a;line-height:1.7;margin:12px 0}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;padding:13px;color:var(--ink)}.quick button:hover{border-color:#efa4cc;background:#fffafd}.quick b{display:block;font-size:12px;margin-top:7px}.quick small{font-size:10px;color:var(--muted)}.page{display:none}.page.active{display:block}.empty{text-align:center;padding:25px;color:#a39dab;font-size:12px}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:11px}.table th{color:#9993a2}.footer{text-align:center;color:#aaa4b2;font-size:10px;padding:20px}.toast{display:none;position:fixed;bottom:20px;right:20px;background:#292638;color:white;padding:13px 17px;border-radius:11px;font-size:12px;z-index:8;max-width:330px}.toast.show{display:block}.logout{border:1px solid #f1d7e5;background:#fff5fa;color:#c63d86;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}
 @media(max-width:900px){aside{transform:translateX(-100%);transition:.2s}aside.open{transform:translateX(0)}main{margin:0;padding:20px}.menu{display:block}.cols{grid-template-columns:1fr}}
 @media(max-width:560px){main{padding:15px}.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:span 2}.card,.panel{padding:15px}h1{font-size:21px}.top{margin-bottom:20px}}
-</style></head>
+</style>
+</head>
 <body>
 <aside id="side">
  <div class="brand"><div class="logo">M</div><div><b>MAHI PANEL</b><small>Social Media Services</small></div></div>
@@ -29,7 +31,7 @@ h1{font-size:25px;margin:0 0 6px}h2{font-size:16px;margin:0}.sub{font-size:13px;
  <div class="side-note"><b>MAHI PANEL</b><br>আপনার সোশ্যাল মিডিয়া সার্ভিস ম্যানেজমেন্ট প্যানেল।</div>
 </aside>
 <main>
- <div class="top"><div style="display:flex;align-items:center;gap:12px"><button class="menu" id="menu">☰</button>Pages / <b id="crumb">Dashboard</b></div><div class="right"><span>বাংলা (BD)</span><div class="avatar">M</div></div></div>
+ <div class="top"><div style="display:flex;align-items:center;gap:12px"><button class="menu" id="menu">☰</button>Pages / <b id="crumb">Dashboard</b></div><div class="right"><span id="userEmail">লোড হচ্ছে...</span><button class="logout" id="logoutBtn" type="button">লগআউট</button><div class="avatar">M</div></div></div>
  <section class="page active" id="home">
  <h1>স্বাগতম, MAHI PANEL-এ! 👋</h1><p class="sub">আপনার অর্ডার এবং সার্ভিস এক জায়গা থেকে পরিচালনা করুন।</p>
  <div class="stats">
@@ -61,16 +63,48 @@ h1{font-size:25px;margin:0 0 6px}h2{font-size:16px;margin:0}.sub{font-size:13px;
  <section class="page" id="services"><h1>সার্ভিস ক্যাটাগরি</h1><p class="sub">আপনার প্রয়োজনীয় প্ল্যাটফর্ম নির্বাচন করুন।</p><div class="quick">
  <button><b>♪ TikTok</b><small>সার্ভিস তালিকা অ্যাডমিন যুক্ত করবেন</small></button><button><b>f Facebook</b><small>সার্ভিস তালিকা অ্যাডমিন যুক্ত করবেন</small></button><button><b>◎ Instagram</b><small>সার্ভিস তালিকা অ্যাডমিন যুক্ত করবেন</small></button><button><b>▶ YouTube</b><small>সার্ভিস তালিকা অ্যাডমিন যুক্ত করবেন</small></button></div></section>
  <section class="page" id="funds"><h1>ওয়ালেটে টাকা যোগ করুন</h1><p class="sub">পেমেন্ট অপশন অ্যাডমিন কনফিগার করবেন।</p><div class="panel" style="max-width:620px"><div class="field"><label>পরিমাণ (৳)</label><input type="number" min="1" placeholder="টাকার পরিমাণ"></div><div class="field"><label>পেমেন্ট মাধ্যম</label><select><option>পেমেন্ট মাধ্যম নির্বাচন করুন</option><option>bKash</option><option>Nagad</option></select></div><div class="field"><label>ট্রানজেকশন ID</label><input placeholder="Transaction ID"></div><div class="notice">এখানে এখনো পেমেন্ট গ্রহণ বা যাচাই হয় না। নিরাপদ পেমেন্ট গেটওয়ে ও সার্ভার যাচাই যুক্ত হওয়ার পর ফিচারটি চালু হবে।</div><button class="btn green" data-notice="পেমেন্ট যাচাইয়ের নিরাপদ ব্যবস্থা এখনো সংযুক্ত নয়।">পেমেন্ট তথ্য জমা দিন</button></div></section>
- <section class="page" id="profile"><h1>প্রোফাইল</h1><p class="sub">অ্যাকাউন্ট ব্যবস্থাপনা।</p><div class="panel notice">নিরাপদ লগইন ও প্রোফাইল তথ্য সংরক্ষণের জন্য Authentication ও Database সংযোগ প্রয়োজন।</div></section>
+ <section class="page" id="profile"><h1>প্রোফাইল</h1><p class="sub">অ্যাকাউন্ট ব্যবস্থাপনা।</p><div class="panel notice">লগইন করা অ্যাকাউন্টের ইমেইল উপরে দেখানো হচ্ছে।</div></section>
  <section class="page" id="support"><h1>সাপোর্ট সেন্টার</h1><p class="sub">সাহায্য বা প্রশ্নের জন্য অ্যাডমিনের সাথে যোগাযোগ করুন।</p><div class="panel">সাপোর্টের যোগাযোগের তথ্য অ্যাডমিন প্যানেল থেকে যুক্ত করা হবে।</div></section>
  <div class="footer">© MAHI PANEL · Social Media Services</div>
 </main><div class="toast" id="toast"></div>
 <script>
 const labels={home:"Dashboard",new:"New Order",history:"Order History",services:"Services",funds:"Add Funds",profile:"Profile",support:"Support"};
-function page(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));document.getElementById("crumb").textContent=labels[id];document.getElementById("side").classList.remove("open");window.scrollTo(0,0)}
+function page(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));document.getElementById("crumb").textContent=labels[id]||"Dashboard";document.getElementById("side").classList.remove("open");window.scrollTo(0,0)}
 document.querySelectorAll("[data-page]").forEach(x=>x.addEventListener("click",()=>page(x.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(x=>x.addEventListener("click",()=>page(x.dataset.go)));
 document.getElementById("menu").onclick=()=>document.getElementById("side").classList.toggle("open");
 function notify(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3500)}
 document.querySelectorAll("[data-notice]").forEach(x=>x.addEventListener("click",()=>notify(x.dataset.notice)));
-</script></body></html>
+</script>
+
+<!-- Supabase authentication: keep this before the closing body and html tags -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const MAHI_SUPABASE_URL = "https://ppjiwhkevqnoaxcpkgcc.supabase.co";
+const MAHI_SUPABASE_ANON_KEY = "sb_publishable_Te55GORkSwjCSB49pTH9vg_rChw3sPd";
+const mahiSupabase = window.supabase.createClient(
+  MAHI_SUPABASE_URL,
+  MAHI_SUPABASE_ANON_KEY
+);
+
+async function mahiCheckLogin() {
+  const { data, error } = await mahiSupabase.auth.getSession();
+  if (error || !data.session) {
+    window.location.replace("login.html");
+    return;
+  }
+  const email = data.session.user.email || "ব্যবহারকারী";
+  document.getElementById("userEmail").textContent = email;
+}
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  const { error } = await mahiSupabase.auth.signOut();
+  if (error) {
+    alert("লগআউট করা যায়নি। আবার চেষ্টা করুন।");
+    return;
+  }
+  window.location.replace("login.html");
+});
+mahiCheckLogin();
+</script>
+</body>
+</html>
