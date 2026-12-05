@@ -1,3 +1,147 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAHI PANEL — Admin</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(140deg,#fff1f8,#effcf5);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#292438}.card{width:min(100%,410px);background:white;border:1px solid #eee8ef;border-radius:22px;padding:26px;box-shadow:0 18px 55px #34203d12}.logo{margin:auto;width:55px;height:55px;border-radius:18px;background:linear-gradient(135deg,#e84d9b,#f49ac8,#18a879);display:grid;place-items:center;color:white;font-size:25px;font-weight:900}.center{text-align:center}.center h1{font-size:22px;margin:12px 0 3px}.muted{font-size:12px;color:#898496}.field{margin:16px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input{width:100%;padding:13px;border:1px solid #eee8ef;border-radius:11px;font:inherit;font-size:13px}.btn{width:100%;padding:13px;border:0;border-radius:11px;background:linear-gradient(100deg,#20b984,#11986d);color:white;font-weight:800}.note{margin-top:16px;padding:12px;border-radius:11px;background:#fff3f9;color:#756d7b;font-size:11px;line-height:1.7}.back{display:block;text-align:center;margin-top:18px;color:#c83d86;font-size:12px;text-decoration:none}
-</style></head><body><section class="card"><div class="center"><div class="logo">M</div><h1>MAHI PANEL</h1><div class="muted">Administrator access</div><h3>অ্যাডমিন লগইন</h3></div><form id="f"><div class="field"><label>অ্যাডমিন ইউজারনেম</label><input required autocomplete="username" placeholder="Admin username"></div><div class="field"><label>পাসওয়ার্ড</label><input type="password" required autocomplete="current-password" placeholder="Admin password"></div><button class="btn">অ্যাডমিন প্রবেশ</button></form><div class="note" id="m">নিরাপত্তার কারণে এই পেজে এখনো কোনো অ্যাডমিন পাসওয়ার্ড সেট করা হয়নি। ব্যাকএন্ড ও সার্ভার-সাইড অ্যাডমিন অথেনটিকেশন যুক্ত না হওয়া পর্যন্ত লগইন চালু হবে না।</div><a class="back" href="login.html">← ইউজার লগইনে ফিরে যান</a></section><script>document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('m').textContent='অ্যাডমিন লগইন এখনো সক্রিয় নয়। সার্ভার-সাইড অথেনটিকেশন যুক্ত করতে হবে।'}</script></body></html>
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAHI PANEL - Admin Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ padding:20px;background:linear-gradient(135deg,#fff0f7,#e9faf2);
+ font-family:Arial,sans-serif;color:#292438
+}
+.card{
+ width:100%;max-width:400px;background:white;padding:28px;
+ border-radius:20px;box-shadow:0 10px 35px #0001
+}
+.logo{
+ width:60px;height:60px;margin:auto;border-radius:18px;
+ background:#e84d9b;color:white;display:grid;
+ place-items:center;font-size:28px;font-weight:bold
+}
+h2{text-align:center;margin-bottom:5px}
+p{text-align:center;color:#888;font-size:13px}
+label{display:block;margin:18px 0 7px;font-weight:bold;font-size:13px}
+input{
+ width:100%;padding:13px;border:1px solid #ddd;
+ border-radius:10px;font-size:15px
+}
+button{
+ width:100%;padding:14px;margin-top:22px;border:0;
+ border-radius:10px;background:#18a879;color:white;
+ font-size:16px;font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.6}
+#msg{
+ margin-top:15px;padding:10px;background:#fff0f7;
+ border-radius:8px;font-size:13px;text-align:center
+}
+a{display:block;text-align:center;margin-top:20px;color:#d83e8d;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="card">
+ <div class="logo">M</div>
+ <h2>MAHI PANEL</h2>
+ <p>ADMINISTRATOR LOGIN</p>
+
+ <form id="loginForm">
+  <label>অ্যাডমিন ইমেইল</label>
+  <input id="email" type="email" placeholder="Admin Email" required>
+
+  <label>পাসওয়ার্ড</label>
+  <input id="password" type="password" placeholder="Password" required>
+
+  <button id="loginBtn" type="submit">অ্যাডমিন লগইন</button>
+ </form>
+
+ <div id="msg">শুধু অনুমোদিত Admin প্রবেশ করতে পারবেন।</div>
+ <a href="login.html">← কাস্টমার লগইনে ফিরে যান</a>
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://ppjiwhkevqnoaxcpkgcc.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_Te55GORkSwjCSB49pTH9vg_rChw3sPd";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const msg = document.getElementById("msg");
+const btn = document.getElementById("loginBtn");
+
+async function checkAdmin(){
+ const {data} = await db.auth.getSession();
+
+ if(!data.session) return;
+
+ const {data:profile} = await db
+  .from("profiles")
+  .select("role")
+  .eq("id",data.session.user.id)
+  .maybeSingle();
+
+ if(profile && profile.role === "admin"){
+  location.href = "admin.html";
+ }
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit",async function(e){
+
+ e.preventDefault();
+
+ btn.disabled = true;
+ btn.textContent = "যাচাই হচ্ছে...";
+
+ try{
+  const email =
+   document.getElementById("email").value.trim();
+
+  const password =
+   document.getElementById("password").value;
+
+  const {data,error} = await db.auth
+   .signInWithPassword({email,password});
+
+  if(error) throw error;
+
+  const {data:profile,error:profileError} = await db
+   .from("profiles")
+   .select("role")
+   .eq("id",data.user.id)
+   .maybeSingle();
+
+  if(profileError) throw profileError;
+
+  if(!profile || profile.role !== "admin"){
+   await db.auth.signOut();
+   throw new Error("এই অ্যাকাউন্ট Admin নয়!");
+  }
+
+  msg.textContent = "লগইন সফল!";
+
+  location.href = "admin.html";
+
+ }catch(error){
+
+  msg.textContent = "সমস্যা: " + error.message;
+
+  btn.disabled = false;
+  btn.textContent = "অ্যাডমিন লগইন";
+ }
+});
+
+checkAdmin();
+</script>
+
+</body>
+</html>
